@@ -14,7 +14,7 @@ import { EDITION } from './edition.mjs';
  *   `patch` - dodatkowe pola do zapisu przy zamówieniu (np. orderId z P24, id płatności Stripe).
  */
 export async function fulfillPaidOrder({ sessionId, order, siteUrl, patch = {}, tag }) {
-  await updateOrder(sessionId, { status: 'paid', ...patch });
+  await updateOrder(sessionId, { status: 'paid', paidAt: new Date().toISOString(), ...patch });
 
   // Konto klienta w Supabase (bez hasła) + link do ustawienia hasła. Błąd tutaj nie cofa płatności:
   // mail i tak wychodzi (z informacją, jak odzyskać dostęp), a Ty dostajesz alert.

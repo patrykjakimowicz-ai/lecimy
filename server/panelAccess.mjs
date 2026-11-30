@@ -42,13 +42,8 @@ export async function requirePanelAccess(req, res, next) {
   const user = await userFromToken(bearer(req));
   if (!user) return res.status(401).json({ error: 'unauthorized' });
   const admin = adminEmails().includes(user.email);
-  if (!admin) {
-    if (process.env.PANEL_OPEN !== 'true') {
-      return res.status(403).json({ error: 'locked', state: 'before', message: 'Platforma otwiera się wkrótce. Damy znać mailem, gdy ruszymy.' });
-    }
-    if (Date.now() > Date.parse(EDITION.endISO)) {
-      return res.status(403).json({ error: 'locked', state: 'after', message: `Dostęp do programu w ramach tej edycji trwał do ${EDITION.endLabel}.` });
-    }
+  if (!admin && process.env.PANEL_OPEN !== 'true') {
+    return res.status(403).json({ error: 'locked', state: 'before', message: 'Platforma otwiera się wkrótce. Damy znać mailem, gdy ruszymy.' });
   }
   let entitlements = {};
   if (!admin) {
@@ -57,6 +52,11 @@ export async function requirePanelAccess(req, res, next) {
     } catch (err) {
       console.error('[panel] nie udało się odczytać zakupów klienta:', err.message);
       return res.status(503).json({ error: 'unavailable', message: 'Nie udało się sprawdzić Twojego dostępu. Spróbuj za chwilę.' });
+    }
+    // Każdy ma własne 91 dni od zakupu (pierwsza grupa: do końca edycji).
+    if (Date.now() > entitlements.accessEnd) {
+      const label = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', day: 'numeric', month: 'long', year: 'numeric' }).format(entitlements.accessEnd);
+      return res.status(403).json({ error: 'locked', state: 'after', message: `Twój dostęp do programu trwał do ${label}.` });
     }
   }
   req.panel = { user, admin, entitlements };
