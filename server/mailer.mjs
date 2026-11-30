@@ -155,7 +155,7 @@ export async function sendOrderConfirmationEmail(order) {
         ${addonLine}
       </ul>
       <p><strong>Kwota brutto:</strong> ${fmtPln(order.amount)} (w tym VAT ${VAT_RATE}%: ${fmtPln(vatAmount(order.amount))})</p>
-      <p><strong>${EDITION.name}:</strong> dostęp do programu od ${EDITION.startLabel} do ${EDITION.endLabel} (wspólny dla wszystkich uczestników). Po zakończeniu edycji dostęp wygasa.</p>
+      <p><strong>${EDITION.name}:</strong> dostęp do programu przez 91 dni od dnia opłacenia zamówienia, nie krócej niż do ${EDITION.endLabel}. Po tym czasie dostęp wygasa.</p>
       ${accessBlock}
       ${fakturaBlock}
       <hr style="border:0;border-top:1px solid #ddd;margin:24px 0;" />
