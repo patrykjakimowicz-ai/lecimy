@@ -157,7 +157,7 @@ export async function sendOrderConfirmationEmail(order) {
         ${addonLine}
       </ul>
       <p><strong>Kwota brutto:</strong> ${fmtPln(order.amount)} (w tym VAT ${VAT_RATE}%: ${fmtPln(vatAmount(order.amount))})</p>
-      <p>Masz <strong>90 dni dostępu od dnia zakupu</strong>.</p>
+      <p>Masz <strong>91 dni dostępu od dnia zakupu</strong>.</p>
       ${accessBlock}
       <p><strong>Grupa Lecimy na Telegramie:</strong> <a href="${GROUP_URL}">${GROUP_URL}</a><br/>
         Członków akceptujemy ręcznie, więc ustaw w nazwie profilu imię i nazwisko takie jak w zamówieniu.</p>
