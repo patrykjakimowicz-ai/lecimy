@@ -102,6 +102,8 @@ async function legalAttachments() {
   return list.filter(Boolean);
 }
 
+const GROUP_URL = 'https://t.me/+Lu4L3C6b8Q9kZmJk'; // grupa uczestników (wejście akceptowane ręcznie)
+
 function fmtPln(grosze) {
   return (grosze / 100).toFixed(2).replace('.', ',') + ' zł';
 }
@@ -125,7 +127,7 @@ export async function sendOrderConfirmationEmail(order) {
   const wzorUrl = `${siteUrl}/regulamin.html#wzor-odstapienia`;
 
   const addonLine = order.addonMasterclass
-    ? `<li>Masterclass Wdrożeniowy (${order.masterclassGratis ? 'gratis, zamiast 157 zł' : '+157 zł'}) - dostęp do niego udostępnimy w panelu programu najpóźniej w dniu startu edycji.</li>`
+    ? `<li>Masterclass Wdrożeniowy (${order.masterclassGratis ? 'gratis, zamiast 157 zł' : '+157 zł'}) - znajdziesz go w panelu programu.</li>`
     : '';
 
   const accessBlock = order.setPasswordUrl
@@ -155,8 +157,10 @@ export async function sendOrderConfirmationEmail(order) {
         ${addonLine}
       </ul>
       <p><strong>Kwota brutto:</strong> ${fmtPln(order.amount)} (w tym VAT ${VAT_RATE}%: ${fmtPln(vatAmount(order.amount))})</p>
-      <p><strong>${EDITION.name}:</strong> dostęp do programu przez 91 dni od dnia opłacenia zamówienia, nie krócej niż do ${EDITION.endLabel}. Po tym czasie dostęp wygasa.</p>
+      <p>Masz <strong>90 dni dostępu od dnia zakupu</strong>.</p>
       ${accessBlock}
+      <p><strong>Grupa Lecimy na Telegramie:</strong> <a href="${GROUP_URL}">${GROUP_URL}</a><br/>
+        Członków akceptujemy ręcznie, więc ustaw w nazwie profilu imię i nazwisko takie jak w zamówieniu.</p>
       ${fakturaBlock}
       <hr style="border:0;border-top:1px solid #ddd;margin:24px 0;" />
       <p style="font-size:13px;color:#444;"><strong>Potwierdzenie zawarcia umowy.</strong> Zakupiłeś treści cyfrowe niedostarczane na nośniku materialnym. Przed zawarciem umowy wyraziłeś wyraźną zgodę na rozpoczęcie świadczenia przed upływem 14 dni od zawarcia umowy i zostałeś poinformowany, że z chwilą rozpoczęcia świadczenia (udostępnienia materiałów: w dniu rozpoczęcia edycji, tj. ${EDITION.startLabel}, a przy zakupie po tym dniu niezwłocznie po zaksięgowaniu płatności) tracisz prawo odstąpienia od umowy (art. 38 pkt 13 ustawy o prawach konsumenta).
