@@ -1,0 +1,8 @@
+# Cloudflare: wejście na domenę (strona sprzedażowa) -> nowa strona.
+# Celowo TYLKO strona główna. Reszta zostaje na tej domenie, bo działa tu platforma
+# uczestników: logowanie.html, panel.html, postepy.html, podziekowanie.html,
+# zamowienie.html (linki płatności), regulamin.html, polityka-prywatnosci.html.
+# 302 = tymczasowe (łatwo cofnąć). Gdy decyzja będzie ostateczna, można zmienić na 301.
+# Stara strona nadal jest w repo (public/index.html, tag strona-przed-przekierowaniem-2026-12-10).
+/            https://makeusstrong.eu/lecimy  302
+/index.html  https://makeusstrong.eu/lecimy  302
