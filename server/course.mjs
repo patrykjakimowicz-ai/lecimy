@@ -5,6 +5,7 @@
 // Zamień PLACEHOLDER_VIDEO i materials na prawdziwe, kiedy filmy będą wgrane.
 //
 // unlockISO  - kiedy moduł się odblokowuje (liczone od startu edycji 20.11.2026).
+// hold       - (na module) true = moduł zablokowany ręcznie mimo upływu unlockISO (admin dalej go widzi). holdLabel to tekst na kłódce.
 // requires   - (na module albo na pojedynczej lekcji) 'masterclass': tylko dla kupujących dodatek Masterclass Wdrożeniowy (albo PRO).
 //              'system': tylko pakiety Kompletny System i PRO (Fundament ma wyłącznie Wstęp i Dyscyplinę).
 const V = 'https://www.youtube-nocookie.com/embed/Ib6mamWQEME'; // zaślepka
@@ -45,6 +46,8 @@ export const COURSE = [
     title: '3. Szczęście',
     unlockISO: '2026-12-20T00:00:00+01:00',
     unlockLabel: '20 grudnia 2026',
+    hold: true, // wstrzymany ręcznie do czasu wgrania filmów; usuń tę linię, żeby odblokować
+    holdLabel: 'dziś',
     lessons: [
       L('3.1', 'Anatomia Szczęścia – Dlaczego wciąż gonisz horyzont?'),
       L('3.2', 'Wdzięczność, czyli jak zablokować ewolucyjny błąd oprogramowania'),
@@ -61,6 +64,8 @@ export const COURSE = [
     title: '4. Finanse',
     unlockISO: '2026-12-20T00:00:00+01:00',
     unlockLabel: '20 grudnia 2026',
+    hold: true, // wstrzymany ręcznie do czasu wgrania filmów; usuń tę linię, żeby odblokować
+    holdLabel: 'dziś',
     lessons: [
       L('4.1', 'Psychologia Pieniądza, Mindset & Dekonstrukcja Ego'),
       L('4.2', 'Architektura Przedsiębiorstwa, Zysk & Dźwignia'),
@@ -91,9 +96,9 @@ export const COURSE = [
 export function courseFor({ admin, entitlements = {}, now = Date.now() }) {
   const has = (req) => admin || !req || !!entitlements[req];
   return COURSE.map((m) => {
-    const open = admin || now >= Date.parse(m.unlockISO);
+    const open = admin || (now >= Date.parse(m.unlockISO) && !m.hold);
     if (!has(m.requires) || !open) {
-      const lockNote = !has(m.requires) ? m.requiresLabel : 'Odblokowanie: ' + m.unlockLabel;
+      const lockNote = !has(m.requires) ? m.requiresLabel : 'Odblokowanie: ' + (m.holdLabel || m.unlockLabel);
       return { id: m.id, title: m.title, locked: true, lockNote, lessons: [] };
     }
     // Pojedyncza lekcja bez uprawnień: tylko tytuł i kłódka, bez wideo i opisu.
