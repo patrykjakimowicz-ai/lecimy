@@ -62,13 +62,11 @@ export const COURSE = [
     title: '4. Finanse',
     unlockISO: '2026-12-20T00:00:00+01:00',
     unlockLabel: '20 grudnia 2026',
-    hold: true, // wstrzymany ręcznie do czasu wgrania filmów; usuń tę linię, żeby odblokować
-    holdLabel: 'dziś',
     lessons: [
-      L('4.1', 'Psychologia Pieniądza, Mindset & Dekonstrukcja Ego'),
-      L('4.2', 'Architektura Przedsiębiorstwa, Zysk & Dźwignia'),
-      L('4.3', 'Inżynieria Ceny & Psychologia Sprzedaży'),
-      L('4.4', 'Sztuka Negocjacji, Obrona Marży & Egzekucja'),
+      L('4.1', 'Psychologia Pieniądza, Mindset & Dekonstrukcja Ego', '', BUNNY('ad66f276-7ec4-4810-a079-517754f642db')),
+      L('4.2', 'Architektura Przedsiębiorstwa, Zysk & Dźwignia', '', BUNNY('1fae9817-3b4d-4bf1-882a-d24a13431b00')),
+      L('4.3', 'Inżynieria Ceny & Psychologia Sprzedaży', '', BUNNY('fc04fe47-be2a-4507-a109-d81f209b4b42')),
+      L('4.4', 'Sztuka Negocjacji, Obrona Marży & Egzekucja', '', BUNNY('10a1feb1-b45b-4509-953e-d90c5c48d563')),
     ],
   },
   {
