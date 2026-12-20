@@ -46,8 +46,6 @@ export const COURSE = [
     title: '3. Szczęście',
     unlockISO: '2026-12-20T00:00:00+01:00',
     unlockLabel: '20 grudnia 2026',
-    hold: true, // wstrzymany ręcznie do czasu wgrania filmów; usuń tę linię, żeby odblokować
-    holdLabel: 'dziś',
     lessons: [
       L('3.1', 'Anatomia Szczęścia – Dlaczego wciąż gonisz horyzont?', '', BUNNY('bc3f93da-cd3b-454d-8915-efea5a096568')),
       L('3.2', 'Wdzięczność, czyli jak zablokować ewolucyjny błąd oprogramowania', '', BUNNY('9778a419-73af-4ed2-a7d9-349e38a56559')),
