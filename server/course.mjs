@@ -47,12 +47,12 @@ export const COURSE = [
     unlockISO: '2026-12-20T00:00:00+01:00',
     unlockLabel: '20 grudnia 2026',
     lessons: [
-      L('3.1', 'Anatomia Szczęścia – Dlaczego wciąż gonisz horyzont?', '', BUNNY('bc3f93da-cd3b-454d-8915-efea5a096568')),
-      L('3.2', 'Wdzięczność, czyli jak zablokować ewolucyjny błąd oprogramowania', '', BUNNY('9778a419-73af-4ed2-a7d9-349e38a56559')),
-      L('3.3', 'Sztuka odpuszczania: Dlaczego twoja wartość nie zależy od tego, ile zrobisz', '', BUNNY('13357cd4-ce08-49c7-8bc9-e7e2b8d70f48')),
-      L('3.4', 'Zmiana biegu na „Tu i Teraz”', '', BUNNY('0d69e6a7-4f7c-46d6-8801-9007be896022')),
-      L('3.5', 'Szczęście w trakcie burzy. Jak przetrwać kryzys?', '', BUNNY('1f3ea663-398c-41a7-b02b-dcf83af0367c')),
-      L('3.6', 'Prawdziwe Spełnienie – Zrzucenie maski i siła dawania', '', BUNNY('50bcf22d-ccfe-4e55-a102-8b2e19ef7c09')),
+      { ...L('3.1', 'Anatomia Szczęścia – Dlaczego wciąż gonisz horyzont?', '', BUNNY('bc3f93da-cd3b-454d-8915-efea5a096568')), materials: [TOOL('Lecimy_Karta_3.1_Hedonia_i_eudaimonia.pdf', 'Karta wdrożeniowa: Hedonia i eudajmonia')] },
+      { ...L('3.2', 'Wdzięczność, czyli jak zablokować ewolucyjny błąd oprogramowania', '', BUNNY('9778a419-73af-4ed2-a7d9-349e38a56559')), materials: [TOOL('Lecimy_Karta_3.2_Dziennik_wdziecznosci.pdf', 'Karta wdrożeniowa: Dziennik wdzięczności')] },
+      { ...L('3.3', 'Sztuka odpuszczania: Dlaczego twoja wartość nie zależy od tego, ile zrobisz', '', BUNNY('13357cd4-ce08-49c7-8bc9-e7e2b8d70f48')), materials: [TOOL('Lecimy_Karta_3.3_Bezuzyteczna_godzina.pdf', 'Karta wdrożeniowa: Bezużyteczna godzina')] },
+      { ...L('3.4', 'Zmiana biegu na „Tu i Teraz”', '', BUNNY('0d69e6a7-4f7c-46d6-8801-9007be896022')), materials: [TOOL('Lecimy_Karta_3.4_Tu_i_teraz.pdf', 'Karta wdrożeniowa: Tu i teraz')] },
+      { ...L('3.5', 'Szczęście w trakcie burzy. Jak przetrwać kryzys?', '', BUNNY('1f3ea663-398c-41a7-b02b-dcf83af0367c')), materials: [TOOL('Lecimy_Karta_3.5_Kolo_ratunkowe.pdf', 'Karta wdrożeniowa: Koło ratunkowe')] },
+      { ...L('3.6', 'Prawdziwe Spełnienie – Zrzucenie maski i siła dawania', '', BUNNY('50bcf22d-ccfe-4e55-a102-8b2e19ef7c09')), materials: [TOOL('Lecimy_Karta_3.6_Maska_i_bezinteresowna_pomoc.pdf', 'Karta wdrożeniowa: Maska i bezinteresowna pomoc')] },
     ],
   },
   {
